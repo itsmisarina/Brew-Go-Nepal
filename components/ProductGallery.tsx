@@ -1,0 +1,6 @@
+"use client";
+import Image from "next/image";
+import { useState } from "react";
+const mainImage = "/images/gallery/main.png";
+const thumbnails = ["/images/gallery/thumb-1.png", "/images/gallery/thumb-2.png", "/images/gallery/thumb-3.png", "/images/gallery/thumb-4.png"];
+export function ProductGallery() { const [active, setActive] = useState<number | null>(null); const selectedImage = active === null ? mainImage : thumbnails[active]; return <div><div className="relative aspect-square overflow-hidden rounded-3xl bg-white shadow-glow"><Image src={selectedImage} alt={`BrewGo Portable Espresso Maker${active === null ? "" : ` view ${active + 1}`}`} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-contain p-4" priority /></div><div className="mt-4 grid grid-cols-4 gap-3">{thumbnails.map((src, index) => <button key={src} onClick={() => setActive(index)} className={`relative aspect-square overflow-hidden rounded-xl border-2 transition-transform duration-200 hover:-translate-y-1 ${active === index ? "border-coffee" : "border-transparent"}`} aria-label={`View product image ${index + 1}`}><Image src={src} alt="" fill sizes="120px" className="object-contain p-1" /></button>)}</div></div>; }
